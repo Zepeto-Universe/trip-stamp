@@ -1,5 +1,5 @@
 /* 여행 스탬프 - 오프라인용 보관 (앱 화면·지도 라이브러리·본 지도 조각만 보관해요. 일정 데이터는 앱이 따로 보관해요) */
-const CACHE = 'tripstamp-1.2.0';
+const CACHE = 'tripstamp-1.3.0';
 const TILES = 'tripstamp-tiles';
 const CHARS = ['rabbit','cat','turtle','whale','jelly','star','dino','penguin','kid','girl','duck','santa'];
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/icon-180.png']
@@ -25,7 +25,7 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.open(TILES).then(c => c.match(req))));
     return;
   }
-  if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname) || url.hostname === 'cdnjs.cloudflare.com') {   // 글꼴·지도 라이브러리: 보관본 먼저
+  if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname) || url.hostname === 'cdnjs.cloudflare.com' || url.hostname === 'cdn.jsdelivr.net') {   // 글꼴·지도 라이브러리: 보관본 먼저
     e.respondWith(caches.open(CACHE).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok || r.type === 'opaque') c.put(req, r.clone()); return r; }))));
     return;
   }
