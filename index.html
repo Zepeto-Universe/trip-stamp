@@ -59,7 +59,7 @@ nav.bot button[aria-current=page] .ic{background:var(--pink)}
 nav.bot .ic{width:46px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center}
 
 
-.sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(440px,100%);max-height:86vh;overflow:auto;background:#fff;border-radius:26px 26px 0 0;border:2px solid var(--ink);border-bottom:0;padding:14px 18px 24px;z-index:40;display:none;box-shadow:0 -10px 30px rgba(58,44,36,.18)}
+.sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(440px,100%);max-height:86vh;overflow:auto;background:#fff;border-radius:26px 26px 0 0;border:2px solid var(--ink);border-bottom:0;padding:14px 18px calc(24px + env(safe-area-inset-bottom));z-index:40;display:none;box-shadow:0 -10px 30px rgba(58,44,36,.18)}
 .sheet.on{display:block}
 .dim{position:fixed;inset:0;background:rgba(58,44,36,.35);z-index:35;display:none}.dim.on{display:block}
 .grab{width:42px;height:5px;border-radius:9px;background:#E3D5BF;margin:0 auto 10px}
@@ -198,7 +198,7 @@ details.fold[open] summary .r{transform:none}
 </div>
 <script>
 {
-const APP_VERSION='1.7.0';
+const APP_VERSION='1.7.1';
 const DEMO={"version":"1.1.0","trip":{"name":"오키나와 여행","tz":"Asia/Tokyo","start":"2027-02-01","end":"2027-02-06","radius":100,"margin":20},"days":{"4":{"start":"08:30","from":"호텔 우미토"}},"schedule":[{"id":"d1","day":4,"ord":1,"name":"잔파곶","cat":"관광지","stay":40,"fixed":"","hold":false,"memo":"","s":"09:10","e":"09:50","move":40,"alt":[],"opt":false},{"id":"d2","day":4,"ord":2,"name":"자키미 성터","cat":"관광지","stay":45,"fixed":"","hold":false,"memo":"","s":"10:05","e":"10:50","move":15,"alt":[],"opt":false},{"id":"d3","day":4,"ord":3,"name":"야치문노사토","cat":"관광지","stay":45,"fixed":"","hold":false,"memo":"","s":"11:05","e":"11:50","move":15,"alt":[],"opt":false},{"id":"d4","day":4,"ord":4,"name":"A&W 마키미나토점","cat":"음식점","stay":40,"fixed":"","hold":false,"memo":"점심","s":"12:30","e":"13:10","move":40,"alt":[],"opt":false},{"id":"d5","day":4,"ord":5,"name":"빈가타 체험","cat":"체험","stay":60,"fixed":"13:30","hold":false,"memo":"","s":"13:30","e":"14:30","move":20,"alt":[],"opt":false},{"id":"d6","day":4,"ord":6,"name":"슈리성","cat":"관광지","stay":90,"fixed":"","hold":false,"memo":"","s":"14:50","e":"16:20","move":20,"alt":[],"opt":false},{"id":"d7","day":4,"ord":7,"name":"잭스 스테이크하우스","cat":"음식점","stay":80,"fixed":"","hold":false,"memo":"저녁","s":"16:40","e":"18:00","move":20,"alt":["스테이크하우스 88 국제거리점","HAN'S 미라클 1마일점"],"opt":false},{"id":"d8","day":4,"ord":8,"name":"국제거리 쇼핑","cat":"쇼핑","stay":60,"fixed":"","hold":false,"memo":"","s":"18:15","e":"19:15","move":15,"alt":[],"opt":true},{"id":"d9","day":4,"ord":9,"name":"세나가지마","cat":"바다·해변","stay":90,"fixed":"","hold":false,"memo":"","s":"19:40","e":"21:10","move":25,"alt":[],"opt":false}],"places":{"호텔 우미토":{"q":"Hotel Umito Onna Okinawa","mc":"","phone":"098-970-8820","open":"","close":"","off":[],"hrNote":"체크인 15:00 · 체크아웃 11:00","pkFee":"","pkCap":"","pkMc":"","pkNote":"","lat":26.4452,"lng":127.786,"ch":"","addr":"沖縄県 Hotel Umito Onna Okinawa","mcSrc":""},"잔파곶":{"q":"Cape Zanpa Okinawa","mc":"1005 685 326*41","phone":"098-958-3041","open":"09:30","close":"16:30","off":[],"hrNote":"곶 산책은 언제나 가능 · 시간은 등대 기준(10~2월)","pkFee":"","pkCap":"270대","pkMc":"","pkNote":"","lat":26.4416,"lng":127.713,"ch":"","addr":"沖縄県 Cape Zanpa Okinawa","mcSrc":"확인 필요"},"자키미 성터":{"q":"Zakimi Castle Ruins Okinawa","mc":"33 854 428*55","phone":"098-958-3141","open":"09:00","close":"17:30","off":["수"],"hrNote":"성터 견학은 자유 · 시간과 휴관일은 옆 박물관 기준","pkFee":"무료","pkCap":"","pkMc":"33 854 785*23","pkNote":"가득 차면 650m 떨어진 공원 주차장(무료)","lat":26.4087,"lng":127.7426,"ch":"","addr":"沖縄県 Zakimi Castle Ruins Okinawa","mcSrc":"확인 필요"},"야치문노사토":{"q":"Yachimun no Sato Yomitan","mc":"33 855 411*82","phone":"","open":"09:30","close":"17:30","off":[],"hrNote":"공방마다 시간·쉬는 날이 달라요","pkFee":"무료","pkCap":"50대","pkMc":"","pkNote":"마을 안은 차가 못 들어가요","lat":26.4056,"lng":127.7468,"ch":"","addr":"沖縄県 Yachimun no Sato Yomitan","mcSrc":"확인 필요"},"A&W 마키미나토점":{"q":"A&W Makiminato Okinawa","mc":"","phone":"098-876-6081","open":"06:00","close":"02:00","off":[],"hrNote":"연중무휴","pkFee":"","pkCap":"100대","pkMc":"","pkNote":"","lat":26.2557,"lng":127.727,"ch":"","addr":"沖縄県 A&W Makiminato Okinawa","mcSrc":""},"빈가타 체험":{"q":"구스쿠 빈가타 오키나와","mc":"","phone":"","open":"","close":"","off":[],"hrNote":"예약 확인서를 확인해요","pkFee":"","pkCap":"","pkMc":"","pkNote":"","lat":26.218,"lng":127.7175,"ch":"","addr":"沖縄県 구스쿠 빈가타 오키나와","mcSrc":""},"슈리성":{"q":"Shuri Castle Okinawa","mc":"33 161 497*55","phone":"","open":"08:30","close":"18:00","off":[],"hrNote":"유료구역 입장 마감 17:30","pkFee":"유료","pkCap":"","pkMc":"","pkNote":"공원 지하 주차장","lat":26.2172,"lng":127.7195,"ch":"","addr":"沖縄県 Shuri Castle Okinawa","mcSrc":"확인 필요"},"잭스 스테이크하우스":{"q":"Jack's Steak House Naha","mc":"","phone":"098-868-2408","open":"11:00","close":"22:00","off":["수"],"hrNote":"1/1, 음력 7/15도 쉬어요","pkFee":"","pkCap":"10대","pkMc":"","pkNote":"가득 차면 근처 유료 주차장","lat":26.2117,"lng":127.6742,"ch":"","addr":"沖縄県 Jack's Steak House Naha","mcSrc":""},"국제거리 쇼핑":{"q":"Kokusai Street Naha","mc":"","phone":"","open":"","close":"","off":[],"hrNote":"가게마다 달라요","pkFee":"유료","pkCap":"","pkMc":"","pkNote":"근처 유료 주차장","lat":26.215,"lng":127.688,"ch":"","addr":"沖縄県 Kokusai Street Naha","mcSrc":""},"세나가지마":{"q":"Senagajima Umikaji Terrace","mc":"33 002 602*33","phone":"","open":"10:00","close":"21:00","off":[],"hrNote":"가게마다 달라요","pkFee":"","pkCap":"600대","pkMc":"","pkNote":"","lat":26.1766,"lng":127.643,"ch":"","addr":"沖縄県 Senagajima Umikaji Terrace","mcSrc":"확인 필요"}},"hotels":[{"id":"h1","name":"호텔 우미토 (온나)","inD":"2027-02-03","inT":"15:00","outD":"2027-02-05","outT":"11:00","no":"","phone":"098-970-8820","mc":"","addr":"1894-1 Afuso, Onna, Kunigami District, Okinawa","memo":"","imgs":[]}],"shop":[{"id":"p1","name":"베니이모 타르트","qty":"2상자","who":"m1","memo":"공항이나 기념품 가게","img":"","done":false,"by":""},{"id":"p2","name":"시콰사 주스","qty":"4병","who":"m2","memo":"편의점","img":"","done":false,"by":""},{"id":"p3","name":"류큐 유리컵","qty":"1개","who":"","memo":"국제거리","img":"","done":true,"by":"m3"}],"members":[{"id":"m1","name":"나","ch":"rabbit"},{"id":"m2","name":"동행1","ch":"girl"},{"id":"m3","name":"동행2","ch":"kid"},{"id":"m4","name":"동행3","ch":"cat"}],"charmap":{"관광지":"turtle","음식점":"dino","숙소":"cat","카페":"duck","쇼핑":"jelly","체험":"kid","바다·해변":"whale","편의점":"star"},"colors":{"관광지":"#3FA66B","음식점":"#F08A24","숙소":"#8B5CC7","카페":"#9A6A43","쇼핑":"#E5609A","체험":"#3B7DD8","바다·해변":"#27A7C9","편의점":"#7A8B99"},"stamps":{"d1":{"by":"m1","at":"2027-02-04 09:14","mode":"자동"},"d2":{"by":"m2","at":"2027-02-04 10:09","mode":"자동"}}};
 const IMG=k=>'img/'+(CH[k]?k:'star')+'.png';
 const CH={rabbit:'깡총이',cat:'냥냥이',turtle:'느긋이',whale:'뿜뿜이',jelly:'말랑이',star:'반짝이',dino:'크앙이',penguin:'뒤뚱이',kid:'비비',girl:'방글이',duck:'꽥꽥이',santa:'호호'};
@@ -619,7 +619,7 @@ function fillBanner(){const n=fillGap();if(!n||n<=ls.get('ts-fillhide',0))return
   return '<div class="card row" style="gap:10px;align-items:center;background:#FFF4DE;border-color:#F3C77A;padding:10px 12px;margin-bottom:6px"><span style="font-size:20px">🔎</span><span class="col" style="flex:1"><b style="font-size:14px">맵코드·전화가 빈 곳 '+n+'곳</b><span class="small">구글 AI로 한 번에 채워요</span></span><button class="mini" data-mk="fill" style="min-height:36px;padding:0 14px;background:var(--coral)">채우기</button><button class="mini" data-fillhide="'+n+'" aria-label="알림 닫기" style="min-height:36px;padding:0 10px">×</button></div>'}
 function planMore(){const D=DAYS.find(x=>x.d===pday)||DAYS[0];
   const o=(act,ic,t,sub)=>'<button class="opt1" data-pmact="'+act+'" style="display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);border-radius:16px;padding:10px 12px;background:#fff;color:var(--ink);width:100%"><span style="width:40px;height:40px;border-radius:12px;background:#F4EEE4;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none">'+ic+'</span><span class="col"><b class="j" style="font-size:17px;font-weight:400">'+t+'</b><span class="small">'+sub+'</span></span></button>';
-  openSheet('<div class="col" style="gap:10px"><h2 style="font-size:21px">'+D.d+'일차 설정</h2>'+o('dayset','🚗','출발 설정',(D.start||'시간 미정')+(D.from?' · '+esc(D.from)+'에서 출발':''))+o('edit','✏️','순서·빼기 편집','끌어서 순서를 바꾸거나 빼요')+o('list','📋','목록으로 보기',planEdit?'편집을 마치고 목록으로':'지금 보는 화면')+'</div>',D.d+'일차 설정')}
+  openSheet('<div class="col" style="gap:10px"><h2 style="font-size:21px">'+D.d+'일차 설정</h2>'+o('dayset','🚗','출발 설정',(D.start||'시간 미정')+(D.from?' · '+esc(D.from)+'에서 출발':''))+o('edit','✏️','순서·빼기 편집','끌어서 순서를 바꾸거나 빼요')+o('fill','🔎','장소 정보 채우기','맵코드·전화·영업시간을 구글 AI로 찾아요')+o('list','📋','목록으로 보기',planEdit?'편집을 마치고 목록으로':'지금 보는 화면')+'</div>',D.d+'일차 설정')}
 function mkImport(){MK={step:'import'};
   const o=(k,ic,bg,t,sub)=>'<button class="opt1" data-mk="'+k+'" style="display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);border-radius:16px;padding:10px 12px;background:#fff;color:var(--ink)"><span style="width:44px;height:44px;border-radius:12px;background:'+bg+';display:flex;align-items:center;justify-content:center;font-size:22px;flex:none">'+ic+'</span><span class="col"><b class="j" style="font-size:17px;font-weight:400">'+t+'</b><span class="small">'+sub+'</span></span></button>';
   mkSheet(mkBack()+'<h2 style="font-size:21px">가져오기</h2>'+o('paste','📋','var(--yel)','붙여넣기 · 캡처','다른 AI·블로그 일정, 예약 캡처를 읽어요')+o('mail','✉️','var(--sky)','예약 메일에서 가져오기','Gmail의 항공·숙소 예약을 찾아 넣어요'),'가져오기')}
@@ -1126,6 +1126,7 @@ function tripLines(){const t=DATA.trip,L2=[];L2.push('<b>'+esc(t.name)+'</b> · 
   (DATA.flights||[]).forEach(f=>L2.push('✈ '+md(f.date)+' '+esc(f.from)+' '+f.dep+' → '+esc(f.to)+' '+f.arr));
   DATA.hotels.forEach(h=>L2.push('🏨 '+esc(h.name)+(h.inD?' ('+md(h.inD)+'~'+md(h.outD)+')':'')));
   return '<div class="card" style="font-size:13px;line-height:1.8">'+L2.join('<br>')+'</div>'}
+let AIPREV={day:0,names:[]};
 /* AI 추천은 보고 있는 날 하루만, 기존 장소 뒤 빈 시간만 (v1.4.1) */
 function aiDay(){return DAYS.find(D=>D.d===pday)||DAYS[0]}
 function aiGap(D){const [s,e]=dayWindow(D,D.d===DAYS[DAYS.length-1].d);const ex=stopsOf(D);const le=ex.length?tm(ex[ex.length-1].e):NaN;return {s:isNaN(le)?s:Math.max(s,le),e,ex}}
@@ -1161,13 +1162,14 @@ function mkUnlock(){delete $('sheet').dataset.locked}
 async function aiGo(){
   const p=savePrefsFromForm(),D=aiDay(),g=aiGap(D);
   if(g.e-g.s<30){toast(D.d+'일차는 빈 시간이 없어요');return}
-  const ctx=D.d+'일차 하루만. '+(g.ex.length?'이미 정한 곳: '+g.ex.slice(-3).map(x=>x.name).join(', ')+'. ':'')+fm(g.s)+'~'+fm(g.e)+' 빈 시간만 채워 줘. ';
-  const q=Object.assign({},p,{note:(ctx+(p.note||'')).slice(0,300)});
+  const want=Math.max(2,Math.min(p.pace==='여유롭게'?3:p.pace==='빡빡하게'?7:5,Math.floor((g.e-g.s)/75)));const prev=AIPREV.day===D.d?AIPREV.names:[];
+  const ctx=D.d+'일차 하루만. '+(g.ex.length?'이미 정한 곳: '+g.ex.slice(-3).map(x=>x.name).join(', ')+'. ':'')+fm(g.s)+'~'+fm(g.e)+' 빈 시간에 '+want+'곳 정도 추천해 줘. '+(prev.length?'앞서 추천한 곳은 빼고 다른 곳으로: '+prev.slice(-8).join(', ')+'. ':'');
+  const q=Object.assign({},p,{note:(ctx+(p.note||'')).slice(0,450)});
   if(demo()){const f=aiFit(demoAI([D.d]),D);openPreview(f.items,'ai','',{left:f.left});return}
   if(!DATA.ai){toast('설정 → AI 키에서 키를 먼저 넣어 주세요');return}
   if(!navigator.onLine){toast('인터넷 연결이 필요해요');return}
   mkBusy('AI가 일정을 짜는 중이에요');
-  try{const r=await api({action:'aiPlan',prefs:q,days:[D.d],day:D.d,after:fm(g.s),until:fm(g.e),existing:g.ex.map(x=>x.name)});mkUnlock();if(!r.ok)throw new Error(r.error);if(!r.items.length)throw new Error('추천 결과가 비어 있어요');const f=aiFit(r.items,D);openPreview(f.items,'ai',r.note,{left:f.left})}
+  try{const r=await api({action:'aiPlan',prefs:q,days:[D.d],day:D.d,after:fm(g.s),until:fm(g.e),existing:g.ex.map(x=>x.name)});mkUnlock();if(!r.ok)throw new Error(r.error);if(!r.items.length)throw new Error('추천 결과가 비어 있어요');const f=aiFit(r.items,D);AIPREV={day:D.d,names:(AIPREV.day===D.d?AIPREV.names:[]).concat(f.items.concat(f.left).map(x=>x.name))};openPreview(f.items,'ai',r.note,{left:f.left})}
   catch(e){mkUnlock();mkAI();toast('AI 추천 실패: '+(e.message||e))}
 }
 function demoAI(days){const S=[['츄라우미 수족관','관광지',150],['비세 후쿠기 가로수길','관광지',40],['키시모토 식당','음식점',50],['코우리섬','바다·해변',90],['나키진 성터','관광지',60],['아메리칸 빌리지','쇼핑',90],['만자모','관광지',40],['오키나와 월드','관광지',120]];
@@ -1347,7 +1349,8 @@ function renderPreview(){const P=MK;estTimes(P.items);const by={};P.items.forEac
    +'<div class="row" style="gap:6px"><button class="pchip" data-pvmode="append" aria-pressed="'+(P.mode==='append')+'">기존 일정 뒤에 추가</button><button class="pchip" data-pvmode="replace" aria-pressed="'+(P.mode==='replace')+'">그날 일정 바꾸기</button></div>'
    +'<div class="row" style="gap:8px">'+(P.src==='basket'?'<button class="btn" data-bkauto style="flex:1">다시 정리</button>':P.src==='ai'?'<button class="btn" data-mk="ai" style="flex:1">다시 추천</button>':'<button class="btn" data-mk="'+P.src+'" style="flex:1">뒤로</button>')+'<button class="btn p" data-pvsave style="flex:1.4"'+(P.items.length?'':' disabled')+'>저장 '+P.items.length+'곳</button></div>'
    +'<span class="small" style="text-align:center">저장한 뒤에도 일정 탭 ✏ 편집에서 끌어서 옮길 수 있어요</span>','미리보기')}
-function pvSave(){const P=MK;if(!P.items.length)return;
+function pvSave(){try{pvSave0()}catch(e){toast('저장 중 오류가 났어요: '+(e&&e.message||e));console.error(e)}}
+function pvSave0(){const P=MK;if(!P||!P.items||!P.items.length){toast('저장할 장소가 없어요. [다시 추천]을 눌러 주세요');return}
   const items=P.items.map(x=>({id:rid('s'),day:x.day,name:x.name,cat:x.cat,stay:x.stay,fixed:x.fixed||'',memo:x.memo||'',place:hasXY(x)?{lat:x.lat,lng:x.lng,addr:x.addr||'',q:x.q||''}:{q:x.q||''}}));
   if(P.withBook&&(P.flights.length||P.hotels.length))send({action:'bookingSave',flights:P.flights,hotels:P.hotels});
   send({action:'stopBulk',items,mode:P.mode});
@@ -1460,7 +1463,7 @@ function render(){
   $('app').classList.toggle('fit',!!joined&&tab==='map');
   if(!joined){$('testbar').innerHTML='';$('view').innerHTML=vJoin();return}
   if(!DATA)rebuild();
-  if(!pday||!DAYS.find(x=>x.d===pday)){const D=today();pday=D?D.d:(DAYS.find(x=>stopsOf(x).length)||DAYS[0]).d}
+  if(!pday||!DAYS.find(x=>x.d===pday)){const D=today(),last=+ls.get('ts-pday',0);pday=D?D.d:DAYS.find(x=>x.d===last)?last:(DAYS.find(x=>stopsOf(x).length)||DAYS[0]).d}
   header();
   if(MAPV.host&&MAPV.host.parentNode)MAPV.host.parentNode.removeChild(MAPV.host);
   const v=$('view');v.innerHTML=tab==='home'?vHome():tab==='plan'?vPlan():tab==='map'?vMap():tab==='docs'?vDocs():vStamp();
@@ -1475,7 +1478,7 @@ document.addEventListener('click',e=>{
   if(d.mapion!==undefined){CLIP.mapion=true;if(d.ll){CLIP.last=d.ll;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(d.ll).then(()=>toast('좌표를 복사했어요. 사이트 검색창에 붙여넣고, 맵코드 옆 [복사]를 눌러 돌아와요')).catch(()=>{})}return}
   if(d.mk){({menu:mkMenu,ai:mkAI,basket:mkBasket,mail:mkMail,paste:mkPaste,fill:mkFill,import:mkImport})[d.mk]();return}
   if(d.planmore!==undefined){planMore();return}
-  if(d.pmact){const a=d.pmact;closeSheet();if(a==='dayset')daySheet(pday);else{planEdit=a==='edit';render();window.scrollTo(0,0)}return}
+  if(d.pmact){const a=d.pmact;closeSheet();if(a==='fill'){mkFill();return}if(a==='dayset')daySheet(pday);else{planEdit=a==='edit';render();window.scrollTo(0,0)}return}
   if(d.fillhide!==undefined){ls.set('ts-fillhide',+d.fillhide);render();return}
   if(d.setpage!==undefined){setPage=d.setpage;render();window.scrollTo(0,0);return}
   if(d.fillq!==undefined){const q=fillPrompt(fillPlaces());if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(q).catch(()=>{});toast(b.href.includes('q=')?'질문을 복사했어요. 답이 나오면 전체 복사해서 돌아와요':'질문을 복사했어요. 구글 AI 모드 입력창에 붙여넣어 주세요');return}
@@ -1508,7 +1511,7 @@ document.addEventListener('click',e=>{
   if(d.demo!==undefined){CONF={url:'demo',code:'',me:'m1'};ls.set(LSK.conf,CONF);SERVER=clone(DEMO);ls.set(LSK.srv,SERVER);OUT=[];ls.set(LSK.out,OUT);L.test=true;L.tDate='2027-02-04';L.T=655;L.loc=null;saveL();learnPairs();rebuild();pday=0;render();toast('체험 모드예요. 테스트 모드로 2/4 10:55를 보여 줘요');return}
   if(!DATA)return;
   if(d.tab){tab=d.tab;openCat=null;setPage='';render();window.scrollTo(0,0);return}
-  if(d.day){pday=+d.day;MAPV.fitKey='';render();return}
+  if(d.day){pday=+d.day;ls.set('ts-pday',pday);MAPV.fitKey='';render();return}
   if(d.open){stopSheet(d.open);return}
   if(d.editplace){editPlaceSheet(d.editplace);return}
   if(d.doctab){docTab=d.doctab;render();return}
@@ -1638,7 +1641,33 @@ let PENDING_SHARE=null;
   if('serviceWorker' in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('sw.js').catch(()=>{});
     const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)toast('새 버전이 설치됐어요. 앱을 닫았다 열면 적용돼요')})}
 })();
+/* 뒤로 가기: 앱을 바로 끄지 않고 한 단계씩 (v1.7.1) */
+(function(){
+  const back=()=>{const sh=$('sheet');
+    if(sheetOpen()){if(sh.dataset.locked)return true;const st=MK&&MK.step;
+      if(st==='paste'||st==='mail'){mkImport();return true}
+      if(st==='fillPv'){MK.step='fill';mkFill();return true}
+      if(st==='preview'){const s2=MK.src;MK=null;if(s2==='basket')mkBasket();else if(s2==='ai')mkAI();else if(s2==='paste'||s2==='mail')mkImport();else mkMenu();return true}
+      if(st&&st!=='menu'&&st!=='saved'&&st!=='busy'){mkMenu();return true}
+      MK=null;closeSheet();if(sheetOpen()){delete sh.dataset.locked;closeSheet()}return true}
+    if(tab==='stamp'&&setPage){setPage='';render();window.scrollTo(0,0);return true}
+    if(tab==='plan'&&planEdit){planEdit=false;render();return true}
+    if(tab!=='home'){tab='home';setPage='';render();window.scrollTo(0,0);return true}
+    return false};
+  /* 크롬은 사람이 누르지 않고 만든 기록을 건너뛰어요. 그래서 누를 때마다 지금 깊이만큼 기록을 맞춰요 */
+  const depth=()=>{let n=0;if(sheetOpen()){const st=MK&&MK.step;n+=st==='menu'||!st||st==='saved'||st==='busy'?1:st==='paste'||st==='mail'||st==='preview'||st==='fillPv'?3:2}
+    if(tab!=='home')n++;if(tab==='stamp'&&setPage)n++;if(tab==='plan'&&planEdit)n++;return n};
+  const cur=()=>(history.state&&history.state.n)||0;
+  const sync=()=>{try{let c=cur();const d=depth();while(c<d){c++;history.pushState({n:c},'')}}catch(e){}};
+  try{history.replaceState({n:0},'')}catch(e){}
+  document.addEventListener('click',()=>setTimeout(sync,0),true);
+  window.addEventListener('popstate',()=>{if(!back()&&cur()===0)toast('한 번 더 누르면 앱이 닫혀요')});
+})();
+/* 휴대폰에서 생긴 오류를 화면에 알려 줘요 (원인 찾기용) */
+window.addEventListener('error',e=>{if(e&&e.message&&!/Script error/i.test(e.message))toast('앱 오류: '+e.message)});
+window.addEventListener('unhandledrejection',e=>{const m=e&&e.reason&&(e.reason.message||e.reason);if(m&&!/leaflet|Failed to fetch|timeout|NetworkError/i.test(String(m)))toast('앱 오류: '+m)});
 }
+
 </script>
 </body>
 </html>
