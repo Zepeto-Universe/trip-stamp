@@ -1138,10 +1138,30 @@ function mkFill(){MK=Object.assign({step:'fill',text:''},MK&&MK.step==='fill'?MK
   mkSheet(mkBack()+'<h2 style="font-size:21px">장소 정보 채우기</h2>'
    +'<div class="card small" style="line-height:1.7">일정에 있는 장소 <b>'+L.length+'곳</b>의 맵코드·전화번호·영업시간·휴무일을 구글 AI 모드로 찾아요.<br>· 비어 있는 칸만 채워요<br>· Gemini가 한 번 더 확인하고, 의심되는 값은 ⚠로 알려 줘요</div>'
    +(L.length?'<span class="j" style="font-size:15px">① 질문하기</span><a class="btn p" style="min-height:48px;display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+esc(fillUrl(fillPrompt(L)))+'" target="_blank" rel="noopener" data-fillq>🔎 질문 복사하고 구글 AI 모드 열기</a>'
+   +fillKeyBox()
    +'<span class="j" style="font-size:15px">② 답 붙여넣기</span><span class="small">구글 AI 모드 답을 길게 눌러 전체 복사한 뒤 여기에 붙여넣어요</span>'
    +'<textarea id="fillT" class="sel" style="height:150px;padding:10px;line-height:1.6;resize:vertical" placeholder="[1] 츄라우미 수족관 | 553 075 767*50 | 0980-48-3748 | 08:30~18:30 | 휴무 없음">'+esc(MK.text)+'</textarea>'
    +'<div class="row" style="gap:8px"><button class="btn" data-fillcb style="flex:1">📋 붙여넣기</button><button class="btn p" data-fillgo style="flex:1.4">읽고 확인하기 →</button></div>'
    :'<span class="small">일정에 장소가 없어요. 장소를 먼저 넣어 주세요.</span>'),'장소 정보 채우기')}
+/* Gemini 키는 이 휴대폰 안에만 저장해요 (서버·GitHub로 보내지 않음) */
+const GKEY='ts-gkey',GMODELS=['gemini-3.5-flash','gemini-3.6-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite','gemini-3-flash-preview','gemini-2.5-flash'];
+function fillKeyBox(){const k=ls.get(GKEY,'');
+  return '<div class="card" style="font-size:13px;line-height:1.6;padding:8px 12px"><b>Gemini 확인용 키</b> <span class="small">(이 휴대폰에만 저장)</span><br>'
+   +(k?'저장돼 있어요 (…'+esc(k.slice(-4))+') <button class="mini" data-gkdel style="min-height:28px;margin-left:6px">지우기</button>'
+     :'<div class="row" style="margin-top:4px"><input id="gKey" class="sel" style="flex:1" type="password" autocomplete="off" placeholder="AQ.… 또는 AIza…" aria-label="Gemini 키"><button class="btn" data-gksave style="min-height:44px">저장</button></div><span class="small">시트 [설정] 11번 줄 AI키를 복사해 넣으면 돼요. 없으면 Gemini 확인 없이 규칙 검사만 해요</span>')+'</div>'}
+async function geminiCheck(rows){const key=ls.get(GKEY,'');if(!key)throw new Error('nokey');
+  const items=rows.slice(0,40).map(x=>({name:x.name,q:x.q,addr:x.addr,mc:x.mc,phone:x.phone,hours:x.open?x.open+'~'+x.close:'',off:x.off?x.off.join(','):''}));
+  const prompt='너는 일본 여행 장소 정보를 검토하는 사람이야. 아래 목록은 다른 AI가 찾은 값이야.\n각 장소의 각 항목(mc=렌터카 내비용 맵코드, phone=전화번호, hours=영업시간, off=휴무 요일)을 네가 아는 것과 비교해서 판정해.\n- "ok": 네가 아는 값과 같다고 꽤 확신할 때\n- "doubt": 네가 아는 값과 다르다고 생각할 때 (note에 네가 아는 값을 짧게 한국어로)\n- "unknown": 잘 모르거나 확신이 없을 때. 짐작하지 말고 모르면 unknown\n- 값이 빈 항목은 "unknown"\n목록과 같은 순서, 같은 개수로 JSON 배열만 답해. 형식: [{"mc":"ok","phone":"doubt","hours":"unknown","off":"ok","note":"전화는 098-xxx-xxxx로 알고 있어요"}]\n\n'+JSON.stringify(items);
+  let last='';
+  for(const m of GMODELS){let r;
+    try{r=await withTimeout(fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0,responseMimeType:'application/json'}})}),60000)}catch(e){last='인터넷 연결을 확인해 주세요';continue}
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){const em=(j.error&&(j.error.message+' '+j.error.status))||'';const bad=r.status===401||((r.status===400||r.status===403)&&/key|UNAUTHENTICATED|PERMISSION/i.test(em));last=bad?'키가 맞지 않아요. 키를 지우고 다시 넣어 주세요':'Gemini 오류 '+r.status+' ('+m+')';if(bad)break;continue}
+    try{const t=((j.candidates||[])[0].content.parts||[]).map(p=>p.text||'').join('').replace(/^```(?:json)?\s*|\s*```$/g,'');const a=JSON.parse(t);if(!Array.isArray(a))throw 0;
+      const pick=v=>v==='ok'||v==='doubt'?v:'unknown';
+      return items.map((x,i)=>{const o=a[i]||{};return {mc:x.mc?pick(o.mc):'unknown',phone:x.phone?pick(o.phone):'unknown',hours:x.hours?pick(o.hours):'unknown',off:x.off?pick(o.off):'unknown',note:String(o.note||'').slice(0,120)}})}
+    catch(e){last='Gemini 답을 읽지 못했어요';continue}}
+  throw new Error(last||'Gemini에 연결하지 못했어요')}
 function fillNorm(t){return String(t||'').replace(/[０-９＊：｜［］～]/g,c=>({'＊':'*','：':':','｜':'|','［':'[','］':']','～':'~'})[c]||String.fromCharCode(c.charCodeAt(0)-65248)).replace(/\u3000/g,' ')}
 function fillInfo(seg){seg=seg.replace(/\*\*/g,'');const cols=seg.split(/\s*[|\t]\s*/),none=v=>/^\s*(모름|정보 ?없음|확인 ?불가|-|N\/A)\s*$/i.test(v||'');
   const body=cols.length>1?cols.slice(1).join(' | '):seg;
@@ -1166,11 +1186,9 @@ async function fillGo(){const t=(($('fillT')||{}).value||'').trim();MK.text=t;if
   rows.forEach(r=>r.warn=fillRule(r));let ver=null,vnote='';
   if(demo()){ver=rows.map((r,i)=>({mc:i%3===1?'doubt':'ok',phone:'ok',hours:i%4===2?'unknown':'ok',off:'ok',note:i%3===1?'체험 모드 예시: 맵코드가 기억과 달라요':''}))}
   else if(!navigator.onLine){vnote='인터넷이 없어서 Gemini 확인은 건너뛰었어요'}
-  else if(!DATA.ai){vnote='AI 키가 없어서 Gemini 확인은 건너뛰었어요'}
+  else if(!ls.get(GKEY,'')){vnote='Gemini 키가 없어서 확인은 건너뛰었어요 (앞 화면에서 키를 넣을 수 있어요)'}
   else{mkBusy('Gemini가 한 번 더 확인하는 중이에요');
-    try{const r=await api({action:'aiCheck',items:rows.map(x=>({name:x.name,q:x.q,addr:x.addr,mc:x.mc,phone:x.phone,hours:x.open?x.open+'~'+x.close:'',off:x.off?x.off.join(','):''}))});mkUnlock();
-      if(r&&r.ok&&Array.isArray(r.items))ver=r.items;else vnote=/unknown|모르는|지원|action/i.test((r&&r.error)||'')?'Gemini 확인은 서버 업데이트 뒤에 돼요':'Gemini 확인 실패: '+((r&&r.error)||'알 수 없는 오류')}
-    catch(e){mkUnlock();vnote='Gemini 확인 실패: 인터넷 연결을 확인해 주세요'}}
+    try{ver=await geminiCheck(rows);mkUnlock()}catch(e){mkUnlock();vnote='Gemini 확인 실패: '+(e.message||e)}}
   if(ver)rows.forEach((r,i)=>r.ver=ver[i]||{});
   MK=Object.assign(MK,{step:'fillPv',rows,vnote,over:false});fillPreview()}
 function fillDoubt(r){const has={mc:r.mc,phone:r.phone,hours:r.open,off:r.off};return Object.keys(r.warn).length>0||(!!r.ver&&Object.keys(has).some(k=>has[k]&&r.ver[k]==='doubt'))}
@@ -1389,6 +1407,8 @@ document.addEventListener('click',e=>{
   if(d.fillq!==undefined){const q=fillPrompt(fillPlaces());if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(q).catch(()=>{});toast(b.href.includes('q=')?'질문을 복사했어요. 답이 나오면 전체 복사해서 돌아와요':'질문을 복사했어요. 구글 AI 모드 입력창에 붙여넣어 주세요');return}
   if(d.fillcb!==undefined){(navigator.clipboard&&navigator.clipboard.readText?navigator.clipboard.readText():Promise.reject()).then(t=>{const a=$('fillT');if(a&&t){a.value=t;MK.text=t}}).catch(()=>toast('글 칸을 길게 눌러 [붙여넣기] 해 주세요'));return}
   if(d.fillgo!==undefined){fillGo();return}
+  if(d.gksave!==undefined){const k=(($('gKey')||{}).value||'').trim();if(!/^[\w.-]{20,}$/.test(k)){toast('키를 확인해 주세요 (AQ. 또는 AIza로 시작하는 긴 글자)');return}const t=$('fillT');if(t)MK.text=t.value;ls.set(GKEY,k);toast('이 휴대폰에 Gemini 키를 저장했어요');mkFill();return}
+  if(d.gkdel!==undefined){const t=$('fillT');if(t)MK.text=t.value;ls.del(GKEY);toast('Gemini 키를 지웠어요');mkFill();return}
   if(d.fillsave!==undefined){fillSave();return}
   if(d.pref){const p=prefs();savePrefsFromForm();const q=prefs();if(d.pref==='pace')q.pace=d.v;else{const a=q[d.pref];const i=a.indexOf(d.v);if(i>=0)a.splice(i,1);else a.push(d.v);const o=d.pref==='like'?'dislike':'like';q[o]=q[o].filter(x=>x!==d.v)}ls.set('ts-prefs',q);const sc=$('sheet').scrollTop;mkAI();$('sheet').scrollTop=sc;return}
   if(d.aigo!==undefined){aiGo();return}
