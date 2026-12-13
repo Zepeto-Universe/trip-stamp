@@ -204,7 +204,7 @@ details.fold[open] summary .r{transform:none}
 </div>
 <script>
 {
-const APP_VERSION='1.8.1';
+const APP_VERSION='1.8.2';
 const DEMO={"version":"1.1.0","trip":{"name":"오키나와 여행","tz":"Asia/Tokyo","start":"2027-02-01","end":"2027-02-06","radius":100,"margin":20},"days":{"4":{"start":"08:30","from":"호텔 우미토"}},"schedule":[{"id":"d1","day":4,"ord":1,"name":"잔파곶","cat":"관광지","stay":40,"fixed":"","hold":false,"memo":"","s":"09:10","e":"09:50","move":40,"alt":[],"opt":false},{"id":"d2","day":4,"ord":2,"name":"자키미 성터","cat":"관광지","stay":45,"fixed":"","hold":false,"memo":"","s":"10:05","e":"10:50","move":15,"alt":[],"opt":false},{"id":"d3","day":4,"ord":3,"name":"야치문노사토","cat":"관광지","stay":45,"fixed":"","hold":false,"memo":"","s":"11:05","e":"11:50","move":15,"alt":[],"opt":false},{"id":"d4","day":4,"ord":4,"name":"A&W 마키미나토점","cat":"음식점","stay":40,"fixed":"","hold":false,"memo":"점심","s":"12:30","e":"13:10","move":40,"alt":[],"opt":false},{"id":"d5","day":4,"ord":5,"name":"빈가타 체험","cat":"체험","stay":60,"fixed":"13:30","hold":false,"memo":"","s":"13:30","e":"14:30","move":20,"alt":[],"opt":false},{"id":"d6","day":4,"ord":6,"name":"슈리성","cat":"관광지","stay":90,"fixed":"","hold":false,"memo":"","s":"14:50","e":"16:20","move":20,"alt":[],"opt":false},{"id":"d7","day":4,"ord":7,"name":"잭스 스테이크하우스","cat":"음식점","stay":80,"fixed":"","hold":false,"memo":"저녁","s":"16:40","e":"18:00","move":20,"alt":["스테이크하우스 88 국제거리점","HAN'S 미라클 1마일점"],"opt":false},{"id":"d8","day":4,"ord":8,"name":"국제거리 쇼핑","cat":"쇼핑","stay":60,"fixed":"","hold":false,"memo":"","s":"18:15","e":"19:15","move":15,"alt":[],"opt":true},{"id":"d9","day":4,"ord":9,"name":"세나가지마","cat":"바다·해변","stay":90,"fixed":"","hold":false,"memo":"","s":"19:40","e":"21:10","move":25,"alt":[],"opt":false}],"places":{"호텔 우미토":{"q":"Hotel Umito Onna Okinawa","mc":"","phone":"098-970-8820","open":"","close":"","off":[],"hrNote":"체크인 15:00 · 체크아웃 11:00","pkFee":"","pkCap":"","pkMc":"","pkNote":"","lat":26.4452,"lng":127.786,"ch":"","addr":"沖縄県 Hotel Umito Onna Okinawa","mcSrc":""},"잔파곶":{"q":"Cape Zanpa Okinawa","mc":"1005 685 326*41","phone":"098-958-3041","open":"09:30","close":"16:30","off":[],"hrNote":"곶 산책은 언제나 가능 · 시간은 등대 기준(10~2월)","pkFee":"","pkCap":"270대","pkMc":"","pkNote":"","lat":26.4416,"lng":127.713,"ch":"","addr":"沖縄県 Cape Zanpa Okinawa","mcSrc":"확인 필요"},"자키미 성터":{"q":"Zakimi Castle Ruins Okinawa","mc":"33 854 428*55","phone":"098-958-3141","open":"09:00","close":"17:30","off":["수"],"hrNote":"성터 견학은 자유 · 시간과 휴관일은 옆 박물관 기준","pkFee":"무료","pkCap":"","pkMc":"33 854 785*23","pkNote":"가득 차면 650m 떨어진 공원 주차장(무료)","lat":26.4087,"lng":127.7426,"ch":"","addr":"沖縄県 Zakimi Castle Ruins Okinawa","mcSrc":"확인 필요"},"야치문노사토":{"q":"Yachimun no Sato Yomitan","mc":"33 855 411*82","phone":"","open":"09:30","close":"17:30","off":[],"hrNote":"공방마다 시간·쉬는 날이 달라요","pkFee":"무료","pkCap":"50대","pkMc":"","pkNote":"마을 안은 차가 못 들어가요","lat":26.4056,"lng":127.7468,"ch":"","addr":"沖縄県 Yachimun no Sato Yomitan","mcSrc":"확인 필요"},"A&W 마키미나토점":{"q":"A&W Makiminato Okinawa","mc":"","phone":"098-876-6081","open":"06:00","close":"02:00","off":[],"hrNote":"연중무휴","pkFee":"","pkCap":"100대","pkMc":"","pkNote":"","lat":26.2557,"lng":127.727,"ch":"","addr":"沖縄県 A&W Makiminato Okinawa","mcSrc":""},"빈가타 체험":{"q":"구스쿠 빈가타 오키나와","mc":"","phone":"","open":"","close":"","off":[],"hrNote":"예약 확인서를 확인해요","pkFee":"","pkCap":"","pkMc":"","pkNote":"","lat":26.218,"lng":127.7175,"ch":"","addr":"沖縄県 구스쿠 빈가타 오키나와","mcSrc":""},"슈리성":{"q":"Shuri Castle Okinawa","mc":"33 161 497*55","phone":"","open":"08:30","close":"18:00","off":[],"hrNote":"유료구역 입장 마감 17:30","pkFee":"유료","pkCap":"","pkMc":"","pkNote":"공원 지하 주차장","lat":26.2172,"lng":127.7195,"ch":"","addr":"沖縄県 Shuri Castle Okinawa","mcSrc":"확인 필요"},"잭스 스테이크하우스":{"q":"Jack's Steak House Naha","mc":"","phone":"098-868-2408","open":"11:00","close":"22:00","off":["수"],"hrNote":"1/1, 음력 7/15도 쉬어요","pkFee":"","pkCap":"10대","pkMc":"","pkNote":"가득 차면 근처 유료 주차장","lat":26.2117,"lng":127.6742,"ch":"","addr":"沖縄県 Jack's Steak House Naha","mcSrc":""},"국제거리 쇼핑":{"q":"Kokusai Street Naha","mc":"","phone":"","open":"","close":"","off":[],"hrNote":"가게마다 달라요","pkFee":"유료","pkCap":"","pkMc":"","pkNote":"근처 유료 주차장","lat":26.215,"lng":127.688,"ch":"","addr":"沖縄県 Kokusai Street Naha","mcSrc":""},"세나가지마":{"q":"Senagajima Umikaji Terrace","mc":"33 002 602*33","phone":"","open":"10:00","close":"21:00","off":[],"hrNote":"가게마다 달라요","pkFee":"","pkCap":"600대","pkMc":"","pkNote":"","lat":26.1766,"lng":127.643,"ch":"","addr":"沖縄県 Senagajima Umikaji Terrace","mcSrc":"확인 필요"}},"hotels":[{"id":"h1","name":"호텔 우미토 (온나)","inD":"2027-02-03","inT":"15:00","outD":"2027-02-05","outT":"11:00","no":"","phone":"098-970-8820","mc":"","addr":"1894-1 Afuso, Onna, Kunigami District, Okinawa","memo":"","imgs":[]}],"shop":[{"id":"p1","name":"베니이모 타르트","qty":"2상자","who":"m1","memo":"공항이나 기념품 가게","img":"","done":false,"by":""},{"id":"p2","name":"시콰사 주스","qty":"4병","who":"m2","memo":"편의점","img":"","done":false,"by":""},{"id":"p3","name":"류큐 유리컵","qty":"1개","who":"","memo":"국제거리","img":"","done":true,"by":"m3"}],"members":[{"id":"m1","name":"나","ch":"rabbit"},{"id":"m2","name":"동행1","ch":"girl"},{"id":"m3","name":"동행2","ch":"kid"},{"id":"m4","name":"동행3","ch":"cat"}],"charmap":{"관광지":"turtle","음식점":"dino","숙소":"cat","카페":"duck","쇼핑":"jelly","체험":"kid","바다·해변":"whale","편의점":"star"},"colors":{"관광지":"#3FA66B","음식점":"#F08A24","숙소":"#8B5CC7","카페":"#9A6A43","쇼핑":"#E5609A","체험":"#3B7DD8","바다·해변":"#27A7C9","편의점":"#7A8B99"},"stamps":{"d1":{"by":"m1","at":"2027-02-04 09:14","mode":"자동"},"d2":{"by":"m2","at":"2027-02-04 10:09","mode":"자동"}}};
 const IMG=k=>'img/'+(CH[k]?k:'star')+'.png';
 const CH={rabbit:'깡총이',cat:'냥냥이',turtle:'느긋이',whale:'뿜뿜이',jelly:'말랑이',star:'반짝이',dino:'크앙이',penguin:'뒤뚱이',kid:'비비',girl:'방글이',duck:'꽥꽥이',santa:'호호'};
@@ -266,7 +266,7 @@ function clientRecalc(d,day){
   if(isNaN(t)){const f=list.find(s=>!s.hold);t=f&&f.fixed?tm(f.fixed):(f&&!isNaN(tm(f.s))?tm(f.s):540)}
   list.forEach((s,k)=>{s.ord=k+1;if(s.hold){s.s=s.e='';s.move=null;return}
     const p=d.places[s.name];let mv=null;
-    if(prev&&hasXY(prev)&&hasXY(p)){mv=PAIRS[pk(prev,p)];if(mv==null)mv=Math.ceil(hav(prev.lat,prev.lng,p.lat,p.lng)*1.4/1000/35*60*(1+margin)/5)*5;t+=mv}
+    if(prev&&hasXY(prev)&&hasXY(p)){mv=PAIRS[pk(prev,p)];if(mv==null)mv=hav(prev.lat,prev.lng,p.lat,p.lng)>300000?0:Math.ceil(hav(prev.lat,prev.lng,p.lat,p.lng)*1.4/1000/35*60*(1+margin)/5)*5;t+=mv}
     if(s.fixed&&tm(s.fixed)>t)t=tm(s.fixed);s.s=fm(t);s.e=fm(t+(s.stay||0));s.move=mv;t+=(s.stay||0);prev=p});
 }
 function buildDays(){
@@ -302,7 +302,7 @@ const mem=id=>DATA.members.find(m=>m.id===id)||{id:id||'',name:id?'동행자':'�
 const chOf=st=>place(st).ch||DATA.charmap[st.cat]||'star';
 const colOf=cat=>DATA.colors[cat]||DEFCOL[cat]||'#7A8B99';
 const stamped=st=>DATA.stamps[st.key];
-const counted=D=>stopsOf(D).filter(s=>!s.opt);
+const counted=D=>stopsOf(D).filter(s=>!s.opt&&!isFl(s));
 const doneN=D=>counted(D).filter(s=>stamped(s)).length;
 const nextOf=st=>{const S=stopsOf(dayOf(st)),i=S.findIndex(x=>x.key===st.key);return i<0?null:S[i+1]||null};
 const cats=()=>{const s=new Set([...Object.keys(DEFCOL),...Object.keys(DATA.charmap)]);DATA.schedule.forEach(x=>s.add(x.cat));return [...s]};
@@ -599,6 +599,7 @@ function vHome(){
 }
 /* ---------- 일정 ---------- */
 function stopCard(st,cur){
+  if(isFl(st))return flCard(st);
   const d=stamped(st),ch=chOf(st),p=place(st),col=colOf(st.cat);
   /* 딱지는 가장 중요한 1개만 (v1.7.0): 고정 → 영업 주의 → 맵코드 확인 → 내비 번호 없음 → 대체 → 선택 */
   const b=[];const hc=hoursCheck(st);
@@ -667,14 +668,35 @@ function flightSheet(day){const D=DAYS.find(x=>x.d===day)||DAYS[DAYS.length-1];c
    +'<label class="small" for="fAl">항공사·편명 (선택)</label><input id="fAl" class="sel" maxlength="30">'
    +'<span class="small">공항 도착 시간은 출발 2시간 전으로 자동으로 보여 줘요</span>'
    +'<div class="row"><button class="btn" type="button" data-close style="flex:1">취소</button><button class="btn p" type="submit" style="flex:1">저장</button></div></form>','비행기 넣기')}
+/* 비행기 = 공항 칸(일정의 장소로 들어가요). id: flA/flD/flR + 1(가는 날)/2(오는 날) (v1.8.2) */
+const isFl=s=>!!s&&/^fl[ADR][12]$/.test(s.id||s.key||'');
+const NAHA={lat:26.1958,lng:127.6459};
+function flTimes(){const g=id=>{const x=DATA.schedule.find(s=>s.id===id);return x?x.fixed||'':''};const f0=(DATA.flights||[])[0]||{};
+  return {o1:g('flD1')||f0.dep||'',o2:g('flR1')||f0.arr||'',r1:g('flD2'),r2:g('flR2')}}
+function flSave(o1,o2,r1,r2){const n=DAYS.length;const mk=(k,dep,arr,day,from,to)=>{const dm=tm(dep),am=tm(arr);const ids=['flA'+k,'flD'+k,'flR'+k];
+    ids.forEach(id=>{if(DATA.schedule.some(x=>x.id===id))send({action:'stopDel',id})});
+    if(isNaN(dm))return;
+    const fd=isNaN(am)?150:((am-dm+1440)%1440)||150;const place=nm=>({lat:NAHA.lat,lng:NAHA.lng,addr:'',q:nm});
+    const items=[{id:ids[0],day,name:from+' 도착',cat:'공항',stay:120,fixed:fm(dm-120),memo:'출발 2시간 전 · 체크인·출국 심사',place:place(from)},
+      {id:ids[1],day,name:from+' 출발',cat:'공항',stay:fd,fixed:fm(dm),memo:to+(isNaN(am)?'':' '+fm(am))+' 도착 예정',place:place(from)},
+      {id:ids[2],day,name:to+' 도착',cat:'공항',stay:30,fixed:isNaN(am)?'':fm(am),memo:k===1?'입국 심사, 짐 찾기':'입국 심사, 짐 찾기 · 여행 끝!',place:place(to)}];
+    send({action:'stopBulk',items,mode:'append'});flOrder(day)};
+  mk(1,o1,o2,1,'인천국제공항','나하공항');mk(2,r1,r2,n,'나하공항','인천국제공항');
+  const D1=DAYS[0];if(!isNaN(tm(o1))&&D1&&(D1.from||D1.start))send({action:'daySave',day:1,start:'',from:''})}
+function flOrder(day){const L=DATA.schedule.filter(x=>x.day===day&&!x.hold).sort((a,b)=>a.ord-b.ord);const out1=L.filter(x=>/^fl[ADR]1$/.test(x.id)),ret=L.filter(x=>/^fl[ADR]2$/.test(x.id)),mid=L.filter(x=>!isFl(x));
+  const ord=x=>'ADR'.indexOf(x.id[2]);out1.sort((a,b)=>ord(a)-ord(b));ret.sort((a,b)=>ord(a)-ord(b));const ids=out1.concat(mid,ret).map(x=>x.id);
+  if(ids.length&&ids.join()!==L.map(x=>x.id).join())send({action:'stopOrder',day,ids})}
+function flCard(st){const t=st.id[2],ic=t==='A'?'🧳':'✈',chipT=t==='A'?'🧳 도착':t==='D'?'✈ 출발':'✈ 도착',B='#4C8DD6';
+  return '<div class="row" style="gap:6px;align-items:stretch"><button data-open="'+esc(st.key)+'" style="flex:1;text-align:left;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-left:7px solid '+B+';border-radius:18px;padding:8px 10px"><span style="width:46px;height:46px;flex:none;border-radius:12px;background:#E4F1FF;display:flex;align-items:center;justify-content:center;font-size:24px">'+ic+'</span><span class="col" style="flex:1;gap:1px"><span style="font-size:12px;color:var(--mut)"><b style="color:var(--ink)">'+esc(st.fixed||st.s)+'</b> · '+esc(st.memo||'')+'</span><span class="row" style="gap:5px;flex-wrap:wrap"><span class="j" style="font-size:16px">'+esc(st.name)+'</span><span class="chip" style="background:#DCEBFA">'+chipT+'</span></span></span></button></div>'}
 function vPlan(){
   const D=DAYS.find(x=>x.d===pday)||DAYS[0];
   const top='<div class="ptop"><div class="row" style="gap:5px;align-items:center"><div style="flex:1;min-width:0">'+dayTabs(true)+'</div><button class="vico" data-planmore aria-label="'+D.d+'일차 설정" title="더보기"><span style="font-size:22px;line-height:1;font-weight:700">⋯</span></button></div></div>';
-  const start=D.from&&D.start?'':'<button class="row small" data-dayset="'+D.d+'" style="margin-left:20px;gap:8px;border:0;background:none;padding:2px 0;color:var(--mut)"><span style="height:20px;border-left:3px dotted #D9C7AE"></span>'+ico('car')+'출발 시간·장소 정하기 ›</button>';
+  const start=(D.from&&D.start)||stopsOf(D).some(isFl)?'':'<button class="row small" data-dayset="'+D.d+'" style="margin-left:20px;gap:8px;border:0;background:none;padding:2px 0;color:var(--mut)"><span style="height:20px;border-left:3px dotted #D9C7AE"></span>'+ico('car')+'출발 시간·장소 정하기 ›</button>';
   if(planEdit)return top+'<div class="row card" style="padding:8px 12px;justify-content:space-between;background:#FFF4DE;border-color:#F3C77A"><span class="j" style="font-size:15px">순서·빼기 편집 중</span><button class="mini" data-planedit="0" style="min-height:34px">완료</button></div>'+editList(D);
-  if(!stopsOf(D).length){const FR0=flightRows(D);return top+demoMove()+FR0.top+'<div class="card" style="text-align:center"><img src="'+IMG('jelly')+'" alt="" style="height:80px"><p class="j" style="font-size:18px;margin:6px 0 2px">아직 일정이 없어요</p><p class="small" style="margin:0">위의 [AI 일정]으로 한 번에 넣거나, [장소 추가]로 하나씩 넣어요.</p></div>'+FR0.bot}
-  const isT=today()===D,st=isT?status(D):null,T=now().T;const FR=flightRows(D);let out=demoMove()+FR.top+start;
-  for(const r of D.rows){
+  if(!stopsOf(D).length){return top+demoMove()+'<div class="card" style="text-align:center"><img src="'+IMG('jelly')+'" alt="" style="height:80px"><p class="j" style="font-size:18px;margin:6px 0 2px">아직 일정이 없어요</p><p class="small" style="margin:0">위의 [AI 일정]으로 한 번에 넣거나, [장소 추가]로 하나씩 넣어요.</p></div>'}
+  const isT=today()===D,st=isT?status(D):null,T=now().T;let out=demoMove()+start;
+  for(let ri=0;ri<D.rows.length;ri++){const r=D.rows[ri],pv=D.rows[ri-1],nx=D.rows[ri+1];
+    if(r.k!=='stop'&&pv&&nx&&isFl(pv)&&isFl(nx)){const a=pv.id[2],b=nx.id[2];out+='<div class="row small" style="margin-left:20px;gap:8px"><span style="height:20px;border-left:3px dotted #9CC3EA"></span>'+(a==='A'&&b==='D'?'⏳ 공항에서 2시간':a==='D'&&b==='R'?'✈ 비행기 이동'+(pv.stay?' · '+dur(pv.stay):''):'')+'</div>';continue}
     if(r.k==='stop'){out+=stopCard(r,isT&&st.mode!=='done'&&st.mode!=='empty'&&curStop(st)===r);continue}
     const on=isT&&T>=tm(r.s)&&T<tm(r.e);
     const lab=(r.lab?esc(r.lab)+' · ':'')+'차 '+r.min+'분'+(r.wait>=10?' · 대기 '+r.wait+'분':'');
@@ -683,7 +705,7 @@ function vPlan(){
       :'<div class="row small" style="margin-left:20px;gap:8px"><span style="height:20px;border-left:3px dotted #D9C7AE"></span>'+ico('car')+lab+'</div>';
   }
   const held='';
-  return top+'<div class="col" style="gap:3px">'+out+FR.bot+'</div>'+held;
+  return top+'<div class="col" style="gap:3px">'+out+'</div>'+held;
 }
 
 /* ---------- 실제 지도 ---------- */
@@ -769,6 +791,10 @@ function vMap(){
 }
 /* ---------- 스탬프·설정 ---------- */
 /* AI 키 한 곳: 한 번 넣으면 서버와 이 휴대폰에 함께 저장 (v1.7.0) */
+function flForm(){const T=flTimes(),t=DATA.trip||{};const row=(lbl,a,b,i1,i2,v1,v2)=>'<div class="col" style="gap:4px"><span style="font-size:14px"><b>'+lbl+'</b> · '+a+' → '+b+'</span><div class="row" style="gap:8px"><label class="col" style="flex:1;gap:2px"><span class="small">출발</span><input id="'+i1+'" class="sel" type="time" value="'+esc(v1)+'"></label><label class="col" style="flex:1;gap:2px"><span class="small">도착</span><input id="'+i2+'" class="sel" type="time" value="'+esc(v2)+'"></label></div></div>';
+  return '<div class="col" style="gap:10px;border-top:1px dashed var(--line);padding-top:10px;margin-top:4px"><span class="j" style="font-size:16px">✈ 비행기 시간</span>'
+   +row('가는 날 '+(isDate(t.start)?md(t.start):''),'인천','나하','fo1','fo2',T.o1,T.o2)+row('오는 날 '+(isDate(t.end)?md(t.end):''),'나하','인천','fr1','fr2',T.r1,T.r2)
+   +'<span class="small">공항 도착(출발 2시간 전)은 일정표에 자동으로 들어가요</span></div>'}
 function aiPage(){const gk=ls.get(GKEY,'');
   return '<h2 style="font-size:20px">AI 키</h2><div class="card small" style="line-height:1.7">한 번 넣으면 두 곳에 함께 저장돼요.<br>· <b>서버(구글 시트)</b>: AI 추천 · 붙여넣기 · 예약 메일<br>· <b>이 휴대폰</b>: 장소 정보 확인(✅·⚠)</div>'
    +'<div class="card" style="padding:10px 12px"><div class="row" style="justify-content:space-between"><span>서버</span><b style="color:'+(DATA.ai?'#1E8A5A':'#B86E00')+'">'+(DATA.ai?'✅ 저장됨':'없음')+'</b></div><div class="row" style="justify-content:space-between;margin-top:6px"><span>이 휴대폰</span><b style="color:'+(gk?'#1E8A5A':'#B86E00')+'">'+(gk?'✅ 저장됨 (…'+esc(gk.slice(-4))+')':'없음')+'</b></div></div>'
@@ -793,7 +819,7 @@ function vStamp(){
   const trip='<h2 style="font-size:20px;margin-top:6px">여행 설정</h2><form id="tripF" class="card col" style="gap:6px"><label class="small" for="tN">여행 이름</label><input id="tN" class="sel" value="'+esc(t.name)+'" maxlength="40">'
    +'<div class="row"><div class="col" style="flex:1"><label class="small" for="tS">시작 날짜</label><input id="tS" class="sel" type="date" value="'+esc(t.start||'')+'" required></div><div class="col" style="flex:1"><label class="small" for="tE">끝 날짜</label><input id="tE" class="sel" type="date" value="'+esc(t.end||'')+'" required></div></div>'
    +'<label class="small" for="tM">이동 시간 여유 (구글 지도 시간에 더해요)</label><select id="tM" class="sel">'+[0,10,20,30,40,50].map(v=>'<option value="'+v+'"'+((t.margin||0)===v?' selected':'')+'>+'+v+'%</option>').join('')+'</select>'
-   +'<button class="btn p" type="submit">여행 설정 저장</button><span class="small">'+(isDate(t.start)&&isDate(t.end)?diffDays(t.start,t.end)+1+'일 여행':'')+'</span></form>';
+   +flForm()+'<button class="btn p" type="submit">여행 설정 저장</button><span class="small">'+(isDate(t.start)&&isDate(t.end)?diffDays(t.start,t.end)+1+'일 여행':'')+'</span></form>';
   /* 설정은 목록 7줄, 누르면 자세한 화면 (v1.7.0) */
   const back='<button class="mini" data-setpage="" style="align-self:flex-start;min-height:32px;margin:4px 0 8px">‹ 설정</button>';
   if(setPage==='trip')return back+trip;
@@ -1191,7 +1217,7 @@ function tripLines(){const t=DATA.trip,L2=[];L2.push('<b>'+esc(t.name)+'</b> · 
 let AIPREV={day:0,names:[]};
 /* AI 추천은 보고 있는 날 하루만, 기존 장소 뒤 빈 시간만 (v1.4.1) */
 function aiDay(){return DAYS.find(D=>D.d===pday)||DAYS[0]}
-function aiGap(D){const [s,e]=dayWindow(D,D.d===DAYS[DAYS.length-1].d);const ex=stopsOf(D);const le=ex.length?tm(ex[ex.length-1].e):NaN;return {s:isNaN(le)?s:Math.max(s,le),e,ex}}
+function aiGap(D){const [s,e]=dayWindow(D,D.d===DAYS[DAYS.length-1].d);const ex=stopsOf(D).filter(x=>!/^fl[ADR]2$/.test(x.id));const le=ex.length?tm(ex[ex.length-1].e):NaN;return {s:isNaN(le)?s:Math.max(s,le),e,ex}}
 function aiFit(items,D){const g=aiGap(D);let t=g.s,p=g.ex.length?place(g.ex[g.ex.length-1]):anchorOf(D);const names=new Set(g.ex.map(x=>x.name)),out=[],left=[];DATA.schedule.forEach(x=>{if(x.day!==D.d&&names.add)names.add(x.name)});
   items.forEach(x=>{x=Object.assign({},x,{day:D.d});if(names.has(x.name))return;names.add(x.name);const cat=x.cat||guessCat(x.name),st=+x.stay||guessStay(x.name,cat);
     let u=t+tmin(p,x);if(x.fixed&&tm(x.fixed)>u)u=tm(x.fixed);if(u+st>g.e){left.push(x);return}t=u+st;p=x;out.push(x)});
@@ -1242,7 +1268,7 @@ function fillPlaces(){const seen=new Set(),out=[];DATA.schedule.slice().sort((a,
 /* 빈 곳만, 이동 줄은 빼고, 8곳씩 물어봐요 (v1.7.4) */
 const FILLSKIP=new Set();
 const KR_AIRPORT=/(인천|김포|김해|제주|청주|대구|무안|양양|광주|여수|울산|포항|사천|군산|원주)\s*(국제)?\s*공항|Incheon|Gimpo|Gimhae|Jeju\s*(Int|Airport)/i;
-function fillTargets(){const D=aiDay(),seen=new Set();return stopsOf(D).concat(D.held||[]).filter(s=>{if(!s.name||seen.has(s.name))return false;seen.add(s.name);return true}).map(s=>{const p=DATA.places[s.name]||{};return {name:s.name,q:p.q||'',addr:p.addr||''}}).filter(x=>!/이동\s*$/.test(x.name)&&!KR_AIRPORT.test(x.name+' '+x.q)).filter(x=>{const p=DATA.places[x.name]||{};return !p.mc||!p.phone||!p.open})}
+function fillTargets(){const D=aiDay(),seen=new Set();return stopsOf(D).concat(D.held||[]).filter(s=>{if(!s.name||seen.has(s.name)||isFl(s))return false;seen.add(s.name);return true}).map(s=>{const p=DATA.places[s.name]||{};return {name:s.name,q:p.q||'',addr:p.addr||''}}).filter(x=>!/이동\s*$/.test(x.name)&&!KR_AIRPORT.test(x.name+' '+x.q)).filter(x=>{const p=DATA.places[x.name]||{};return !p.mc||!p.phone||!p.open})}
 function fillBatch(){return fillTargets().filter(x=>!FILLSKIP.has(x.name)).slice(0,8)}
 function fillPrompt(L){const t=DATA.trip||{};
   return (t.name||'여행')+' 장소 정보를 찾아 줘. 한 줄에 한 곳씩, 확인된 값만 (모르면 "모름", 번호를 짐작해서 지어내지 말고):\n[번호] 장소 | 맵코드(렌터카 내비용, 예 33 855 411*82) | 전화(예 098-958-3041) | 영업시간(09:00~18:00) | 휴무 요일(없으면 "휴무 없음")\n\n'
@@ -1379,6 +1405,7 @@ function tmin(a,b){return a&&b&&hasXY(a)&&hasXY(b)?Math.max(5,Math.round(hav(a.l
 function dayWindow(D,last){const f=DATA.flights||[];let s=tm(D.start)||540,e=19*60+30;
   const a=f.find(x=>x.date===D.date&&D.d===1&&x.arr);if(a&&isNaN(tm(D.start)))s=tm(a.arr)+90;
   const z=f.find(x=>x.date===D.date&&last&&x.dep);if(z)e=Math.min(e,tm(z.dep)-180);
+  const fa=DATA.schedule.find(x=>x.id==='flA2'&&x.day===D.d);if(fa&&!isNaN(tm(fa.fixed)))e=Math.min(e,tm(fa.fixed)-40);
   return [s,e]}
 function autoPlan(items,dayNums){
   const days=DAYS.filter(D=>dayNums.includes(D.d));if(!days.length)return {items:[],left:items};
@@ -1428,7 +1455,7 @@ function pvSave(){try{pvSave0()}catch(e){toast('저장 중 오류가 났어요: 
 function pvSave0(){const P=MK;if(!P||!P.items||!P.items.length){toast('저장할 장소가 없어요. [다시 추천]을 눌러 주세요');return}
   const items=P.items.map(x=>({id:rid('s'),day:x.day,name:x.name,cat:x.cat,stay:x.stay,fixed:x.fixed||'',memo:x.memo||'',place:hasXY(x)?{lat:x.lat,lng:x.lng,addr:x.addr||'',q:x.q||''}:{q:x.q||''}}));
   if(P.withBook&&(P.flights.length||P.hotels.length))send({action:'bookingSave',flights:P.flights,hotels:P.hotels});
-  send({action:'stopBulk',items,mode:P.mode});
+  send({action:'stopBulk',items,mode:P.mode});[...new Set(items.map(x=>x.day))].forEach(flOrder);
   if(P.src==='basket'){const names=new Set(items.map(x=>x.name));ls.set('ts-basket',basket().filter(x=>!names.has(x.name)))}
   MK=null;pday=items[0].day;tab='plan';planEdit=false;render();window.scrollTo(0,0);savedSheet(items)}
 /* 저장 후에는 방금 저장한 장소만 보여 줘요 (v1.4.1) */
@@ -1703,7 +1730,7 @@ document.addEventListener('submit',async e=>{
     const n=diffDays(tr.start,tr.end)+1,extra=DATA.schedule.filter(s=>s.day>n);
     if(extra.length){const days=[...new Set(extra.map(s=>s.day))].sort((a,b)=>a-b);
       openSheet('<h2 style="font-size:20px">줄어드는 날에 일정이 있어요</h2><p class="small">'+days.map(x=>x+'일차').join(', ')+'에 일정 '+extra.length+'개가 있어요.</p><div class="col" style="gap:8px"><button class="btn" data-keeptrip data-trip="'+esc(JSON.stringify(tr))+'">일정은 남겨 두기 (날짜 탭에 그대로 보여요)</button><button class="btn p" data-droptrip="'+n+'" data-trip="'+esc(JSON.stringify(tr))+'">'+(n+1)+'일차 이후 일정 지우기</button><button class="btn" data-close>취소</button></div>','여행 설정 확인');return}
-    send({action:'tripSave',trip:tr});toast('여행 설정을 저장했어요');return}
+    {const T=flTimes(),g=id=>($(id)||{}).value||'';const o1=g('fo1'),o2=g('fo2'),r1=g('fr1'),r2=g('fr2');send({action:'tripSave',trip:tr});const has=id=>DATA.schedule.some(x=>x.id===id);if(o1!==(has('flD1')?T.o1:'')||o2!==(has('flR1')?T.o2:'')||r1!==T.r1||r2!==T.r2)flSave(o1,o2,r1,r2)}toast('여행 설정을 저장했어요');return}
   if(f.id==='dayF'){send({action:'daySave',day:+f.dataset.day,start:$('dS').value,from:$('dF').value});closeSheet();toast('출발 설정을 저장했어요 · 시간 다시 계산 중');return}
   if(f.id==='shopF'){const name=$('spN').value.trim();if(!name)return;const file=$('spI').files[0];const item={id:rid('p'),name,qty:$('spQ').value.trim(),who:$('spW').value,memo:$('spM').value.trim(),img:''};
     if(file){const ids=await upload([file],800);item.img=ids[0]||''}
